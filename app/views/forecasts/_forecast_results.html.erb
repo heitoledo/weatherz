@@ -1,0 +1,39 @@
+<div class="card mt-4" data-controller="temperature">
+  <div class="card-body">
+    <div class="d-flex align-items-baseline justify-content-between mb-3">
+      <div class="d-flex align-items-baseline gap-2">
+        <span class="fs-5 fw-bold">
+          <%= forecast[:city] %><% if state.present? %>, <%= state %><% end %>
+        </span>
+        <% if zip_code.present? %>
+          <span class="text-muted small"><%= zip_code %></span>
+        <% end %>
+      </div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Temperature unit">
+        <button type="button" class="btn btn-outline-secondary" data-action="click->temperature#toggle" data-temperature-target="btnF" data-unit="F">&deg;F</button>
+        <button type="button" class="btn btn-outline-secondary" data-action="click->temperature#toggle" data-temperature-target="btnC" data-unit="C">&deg;C</button>
+      </div>
+    </div>
+
+    <% forecast[:days].each_with_index do |day, i| %>
+      <div class="d-flex align-items-center justify-content-between py-2 <%= 'border-top' unless i == 0 %>">
+        <div class="d-flex align-items-center gap-2" style="width: 120px;">
+          <img src="https://openweathermap.org/img/wn/<%= day[:icon] %>.png" alt="<%= day[:description] %>" width="40" height="40">
+          <span class="fw-medium"><%= i == 0 ? "Today" : day[:date].strftime("%a") %></span>
+        </div>
+        <div class="flex-grow-1 text-center text-muted text-capitalize"><%= day[:description] %></div>
+        <div style="width: 120px;" class="text-end">
+          <span class="fw-semibold text-danger" data-temperature-target="degree" data-fahrenheit="<%= day[:high] %>"><%= day[:high].round %></span>&deg;
+          <span class="text-muted mx-1">/</span>
+          <span class="text-primary" data-temperature-target="degree" data-fahrenheit="<%= day[:low] %>"><%= day[:low].round %></span>&deg;
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <% if cached %>
+    <div class="card-footer text-muted small">
+      Cached result &mdash; updated less than 30 minutes ago
+    </div>
+  <% end %>
+</div>

@@ -28,4 +28,8 @@
 #       enabled: "ON"
 
 en:
-  hello: "Hello world"
+  forecasts:
+    errors:
+      weather_unavailable: "Weather data unavailable: %{message}"
+      geocoding_error: "Geocoding service error: %{message}"
+      location_not_found: "Could not find a location for that address."
