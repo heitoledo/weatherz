@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>">
   <head>
-    <title><%= content_for(:title) || "Weatherz" %></title>
+    <title><%= content_for(:title) || t("app_name") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Weatherz">
+    <meta name="application-name" content="<%= t("app_name") %>">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -26,6 +26,14 @@
   </head>
 
   <body>
+    <nav class="d-flex justify-content-end p-2">
+      <% if I18n.locale == :en %>
+        <%= link_to t("language_switcher.pt_BR"), url_for(request.query_parameters.merge(locale: "pt-BR")), class: "btn btn-sm btn-outline-secondary" %>
+      <% else %>
+        <%= link_to t("language_switcher.en"), url_for(request.query_parameters.except("locale").merge(locale: nil)), class: "btn btn-sm btn-outline-secondary" %>
+      <% end %>
+    </nav>
+
     <%= yield %>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>

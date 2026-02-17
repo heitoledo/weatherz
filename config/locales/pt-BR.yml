@@ -1,0 +1,21 @@
+pt-BR:
+  app_name: "Weatherz"
+
+  forecasts:
+    errors:
+      weather_unavailable: "Dados meteorológicos indisponíveis: %{message}"
+      geocoding_error: "Erro no serviço de geocodificação: %{message}"
+      location_not_found: "Não foi possível encontrar um local para esse endereço."
+    index:
+      subtitle: "Insira um endereço para ver a previsão do tempo"
+    search_form:
+      placeholder: "Insira um endereço, cidade ou CEP"
+      submit: "Ver Previsão"
+    forecast_results:
+      temperature_unit_label: "Unidade de temperatura"
+      today: "Hoje"
+      cached_notice: "Resultado em cache — atualizado há menos de 30 minutos"
+
+  language_switcher:
+    en: "English"
+    pt_BR: "Português"

@@ -1,4 +1,4 @@
 <%= form_with url: root_path, method: :get, class: "d-flex gap-2" do |f| %>
-  <%= f.text_field :address, value: address, placeholder: "Enter an address, city, or zip code", required: true, autofocus: true, class: "form-control" %>
-  <%= f.submit "Get Forecast", class: "btn btn-primary" %>
+  <%= f.text_field :address, value: address, placeholder: t(".placeholder"), required: true, autofocus: true, class: "form-control" %>
+  <%= f.submit t(".submit"), class: "btn btn-primary" %>
 <% end %>

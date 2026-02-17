@@ -24,6 +24,10 @@ RSpec.describe ForecastsController, type: :request do
       it "displays the submit button" do
         expect(response.body).to include("Get Forecast")
       end
+
+      it "displays the language switcher" do
+        expect(response.body).to include("Português")
+      end
     end
 
     context "with a valid address" do
@@ -81,10 +85,10 @@ RSpec.describe ForecastsController, type: :request do
 
       it "shows cache indicator on second request" do
         get root_path, params: { address: "10001" }
-        expect(response.body).not_to include("updated less than 30 minutes ago")
+        expect(response.body).not_to include("Cached result")
 
         get root_path, params: { address: "10001" }
-        expect(response.body).to include("updated less than 30 minutes ago")
+        expect(response.body).to include("Cached result")
       end
     end
 
@@ -101,6 +105,42 @@ RSpec.describe ForecastsController, type: :request do
 
       it "displays an error message" do
         expect(response.body).to include("Weather data unavailable")
+      end
+    end
+
+    context "with locale=pt-BR" do
+      before { get root_path, params: { locale: "pt-BR" } }
+
+      it "renders the page in Portuguese" do
+        expect(response.body).to include("Insira um endereço para ver a previsão do tempo")
+      end
+
+      it "displays the Portuguese submit button" do
+        expect(response.body).to include("Ver Previsão")
+      end
+
+      it "shows the English language switcher" do
+        expect(response.body).to include("English")
+      end
+    end
+
+    context "with locale=pt-BR and a valid address" do
+      before do
+        stub_request(:get, /api\.openweathermap\.org\/data\/2\.5\/forecast/)
+          .to_return(status: 200, body: forecast_response)
+        get root_path, params: { address: "10001", locale: "pt-BR" }
+      end
+
+      it "displays 'Hoje' instead of 'Today'" do
+        expect(response.body).to include("Hoje")
+      end
+    end
+
+    context "with an invalid locale" do
+      before { get root_path, params: { locale: "xx" } }
+
+      it "falls back to English" do
+        expect(response.body).to include("Enter an address to get the current forecast")
       end
     end
   end

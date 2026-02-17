@@ -11,9 +11,10 @@ class ForecastsController < ApplicationController
     @state = result.state_code
     lat, lon = result.coordinates
 
-    cache_key = "forecast/#{lat}/#{lon}"
+    lang = I18n.locale.to_s.split("-").first
+    cache_key = "forecast/#{lat}/#{lon}/#{lang}"
     @cached = Rails.cache.exist?(cache_key)
-    @forecast = Rails.cache.fetch(cache_key, expires_in: 30.minutes) { WeatherService.new.fetch_forecast(lat: lat, lon: lon) }
+    @forecast = Rails.cache.fetch(cache_key, expires_in: 30.minutes) { WeatherService.new(lang: lang).fetch_forecast(lat: lat, lon: lon) }
   rescue WeatherService::Error => e
     @error = t("forecasts.errors.weather_unavailable", message: e.message)
   rescue Geocoder::Error => e

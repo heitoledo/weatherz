@@ -1,6 +1,6 @@
 <div class="container py-5" style="max-width: 640px;">
-  <h1 class="text-center fw-bold">Weatherz</h1>
-  <p class="text-center text-muted mb-4">Enter an address to get the current forecast</p>
+  <h1 class="text-center fw-bold"><%= t("app_name") %></h1>
+  <p class="text-center text-muted mb-4"><%= t(".subtitle") %></p>
 
   <%= render "search_form", address: params[:address] %>
 

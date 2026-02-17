@@ -9,7 +9,7 @@
           <span class="text-muted small"><%= zip_code %></span>
         <% end %>
       </div>
-      <div class="btn-group btn-group-sm" role="group" aria-label="Temperature unit">
+      <div class="btn-group btn-group-sm" role="group" aria-label="<%= t(".temperature_unit_label") %>">
         <button type="button" class="btn btn-outline-secondary" data-action="click->temperature#toggle" data-temperature-target="btnF" data-unit="F">&deg;F</button>
         <button type="button" class="btn btn-outline-secondary" data-action="click->temperature#toggle" data-temperature-target="btnC" data-unit="C">&deg;C</button>
       </div>
@@ -19,7 +19,7 @@
       <div class="d-flex align-items-center justify-content-between py-2 <%= 'border-top' unless i == 0 %>">
         <div class="d-flex align-items-center gap-2" style="width: 120px;">
           <img src="https://openweathermap.org/img/wn/<%= day[:icon] %>.png" alt="<%= day[:description] %>" width="40" height="40">
-          <span class="fw-medium"><%= i == 0 ? "Today" : day[:date].strftime("%a") %></span>
+          <span class="fw-medium"><%= i == 0 ? t(".today") : I18n.l(day[:date], format: "%a") %></span>
         </div>
         <div class="flex-grow-1 text-center text-muted text-capitalize"><%= day[:description] %></div>
         <div style="width: 120px;" class="text-end">
@@ -33,7 +33,7 @@
 
   <% if cached %>
     <div class="card-footer text-muted small">
-      Cached result &mdash; updated less than 30 minutes ago
+      <%= t(".cached_notice") %>
     </div>
   <% end %>
 </div>

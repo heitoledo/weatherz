@@ -4,9 +4,10 @@ class WeatherService
 
   class Error < StandardError; end
 
-  def initialize(api_key: nil)
+  def initialize(api_key: nil, lang: "en")
     @api_key = api_key || Rails.application.credentials.dig(:openweathermap, :api_key) || ENV["OPENWEATHERMAP_API_KEY"]
     raise Error, "OpenWeatherMap API key is not configured" if @api_key.blank?
+    @lang = lang
   end
 
   def fetch_forecast(lat:, lon:)
@@ -24,6 +25,7 @@ class WeatherService
     @connection ||= Faraday.new(url: BASE_URL) do |f|
       f.params[:appid] = @api_key
       f.params[:units] = "imperial"
+      f.params[:lang] = @lang
       f.options.open_timeout = 5
       f.options.timeout = 10
     end
